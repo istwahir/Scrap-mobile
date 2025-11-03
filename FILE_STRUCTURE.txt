@@ -1,0 +1,126 @@
+📁 KIAMBU RECYCLING PLATFORM - FILE STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ PROPER EXPO ROUTER STRUCTURE
+
+app/                                    # 🎯 Navigation & Screens
+├── _layout.tsx                         # Root layout with auth logic
+├── index.tsx                           # Entry point
+│
+├── (auth)/                             # 🔐 Authentication Flow
+│   ├── _layout.tsx                     # Stack navigator
+│   ├── login.tsx
+│   ├── register.tsx
+│   ├── otp-verification.tsx
+│   └── role-selection.tsx
+│
+├── (citizen)/                          # 👤 Citizen Tab Navigation
+│   ├── _layout.tsx                     # Tab navigator
+│   ├── home.tsx                        # 🏠 Home tab
+│   ├── requests.tsx                    # 📋 Requests tab
+│   ├── rewards.tsx                     # 🏆 Rewards tab
+│   ├── profile.tsx                     # 👤 Profile tab
+│   └── track-collector.tsx             # 🗺️  Hidden screen
+│
+├── (collector)/                        # 🚚 Collector Tab Navigation
+│   ├── _layout.tsx                     # Tab navigator
+│   ├── dashboard.tsx                   # 📊 Dashboard tab
+│   ├── requests-map.tsx                # 🗺️  Jobs tab
+│   ├── earnings.tsx                    # 💰 Earnings tab
+│   ├── profile.tsx                     # 👤 Profile tab
+│   └── active-job.tsx                  # 📦 Hidden screen
+│
+└── (screens)/                          # 📄 Standalone Screens
+    ├── _layout.tsx                     # Stack navigator
+    ├── create-request.tsx              # ✨ Create collection request
+    ├── requests.tsx                    # 📋 Full requests list
+    ├── rewards.tsx                     # 🏆 Full rewards view
+    ├── profile.tsx                     # 👤 Full profile view
+    └── explore-dropoffs.tsx            # 📍 Dropoff locations
+
+src/                                    # 🔧 Business Logic & Utilities
+├── api/                                # API endpoints
+│   ├── auth.ts
+│   ├── requests.ts
+│   ├── collectors.ts
+│   └── ...
+│
+├── components/                         # ♻️  Reusable Components
+│   ├── common/
+│   │   ├── Button.tsx
+│   │   ├── Card.tsx
+│   │   ├── Input.tsx
+│   │   └── Loading.tsx
+│   ├── request/
+│   │   ├── RequestCard.tsx
+│   │   ├── MaterialSelector.tsx
+│   │   └── StatusBadge.tsx
+│   └── maps/
+│       ├── CollectorMap.tsx
+│       ├── DropoffMap.tsx
+│       └── MarkerCluster.tsx
+│
+├── hooks/                              # 🪝 Custom Hooks
+│   ├── useAuth.ts
+│   ├── useRequests.ts
+│   ├── useLocation.ts
+│   └── useSocket.ts
+│
+├── services/                           # 🌐 API Services
+│   ├── authService.ts
+│   ├── requestsService.ts
+│   ├── collectorsService.ts
+│   ├── rewardsService.ts
+│   └── socketService.ts
+│
+├── store/                              # 🗄️  Redux Store
+│   ├── index.ts
+│   ├── authSlice.ts
+│   ├── requestsSlice.ts
+│   ├── collectorsSlice.ts
+│   └── rewardsSlice.ts
+│
+├── types/                              # 📝 TypeScript Types
+│   ├── models.ts
+│   ├── api.ts
+│   └── navigation.ts
+│
+└── utils/                              # 🛠️  Utilities
+    ├── constants.ts
+    ├── helpers.ts
+    ├── validation.ts
+    └── formatters.ts
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 KEY PRINCIPLES:
+
+1. SCREENS     → app/ directory (Expo Router handles routing)
+2. COMPONENTS  → src/components/ (reusable UI)
+3. LOGIC       → src/hooks/, src/services/ (business logic)
+4. STATE       → src/store/ (Redux state management)
+5. TYPES       → src/types/ (TypeScript interfaces)
+6. UTILITIES   → src/utils/ (helper functions)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔗 NAVIGATION EXAMPLES:
+
+From Home to Create Request:
+  router.push('/(screens)/create-request')
+
+From Requests Tab to Create Request:
+  router.push('/(screens)/create-request')
+
+From Create Request to Requests Tab:
+  router.push('/(citizen)/requests')
+
+Track Collector with Params:
+  router.push({
+    pathname: '/(citizen)/track-collector',
+    params: { requestId: '123' }
+  })
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ CLEAN STRUCTURE = EASY MAINTENANCE
